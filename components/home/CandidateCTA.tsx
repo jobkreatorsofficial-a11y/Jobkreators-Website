@@ -4,7 +4,7 @@ import Section from "@/components/ui/Section";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
-import { buttonClasses, BUTTON_ICON_SIZE } from "@/components/ui/buttonClasses";
+import { buttonClasses, BUTTON_ICON_SIZE, BUTTON_ICON_MOTION } from "@/components/ui/buttonClasses";
 
 const TRUST = ["100% free for candidates", "Browse 500+ open roles", "Expert career guidance"];
 
@@ -41,7 +41,7 @@ export default function CandidateCTA() {
 
               <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                 <Link href="/submit-cv" className={buttonClasses("primary", "lg")}>
-                  <ArrowRight size={BUTTON_ICON_SIZE.lg} aria-hidden />
+                  <ArrowRight size={BUTTON_ICON_SIZE.lg} className={BUTTON_ICON_MOTION} aria-hidden />
                   Submit Your CV
                 </Link>
                 <Link href="/jobs" className={buttonClasses("secondary", "lg")}>

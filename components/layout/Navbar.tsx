@@ -109,20 +109,32 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop nav — left-origin underline draw on hover. */}
+          {/* Desktop nav — left-origin underline draw on hover. The ACTIVE route
+              keeps that underline drawn and takes full-contrast text, so the
+              current page is legible without relying on hover. */}
           <div className="hidden items-center gap-8 md:flex">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group/nav relative text-body-sm font-medium text-text-muted transition-colors hover:text-text"
-              >
-                <span className="relative">
-                  {link.label}
-                  <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/nav:scale-x-100" />
-                </span>
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`group/nav relative text-body-sm font-medium transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:text-text ${
+                    active ? "text-text" : "text-text-muted"
+                  }`}
+                >
+                  <span className="relative">
+                    {link.label}
+                    <span
+                      className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-accent transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/nav:scale-x-100 ${
+                        active ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           {/* Actions */}
@@ -133,9 +145,13 @@ export default function Navbar() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-body-sm font-semibold text-accent-fg shadow-[var(--shadow-glow-accent)] transition-colors hover:bg-accent-2 md:flex"
+              className="group/hire hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-body-sm font-semibold text-accent-fg shadow-[var(--shadow-glow-accent)] transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:bg-accent-2 hover:shadow-[var(--shadow-lg)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 md:flex"
             >
-              <MessageCircle size={14} aria-hidden />
+              <MessageCircle
+                size={14}
+                className="transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/hire:scale-110 motion-reduce:transition-none motion-reduce:group-hover/hire:scale-100"
+                aria-hidden
+              />
               Hire Now
             </a>
 
@@ -176,16 +192,22 @@ export default function Navbar() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="fixed inset-y-0 right-0 z-50 flex w-[78%] max-w-sm flex-col gap-2 border-l border-border bg-surface px-6 pt-20 md:hidden"
             >
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="border-b border-border py-4 text-body-lg font-medium text-text transition-colors hover:text-accent"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`border-b border-border py-4 text-body-lg font-medium transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:text-accent ${
+                      active ? "text-accent" : "text-text"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
               <a
                 href={whatsappHref}
                 target="_blank"

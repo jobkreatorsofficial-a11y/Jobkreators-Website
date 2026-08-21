@@ -1,15 +1,30 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { Phone, Mail, MessageCircle, MapPin } from "lucide-react";
-import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { LinkedInIcon, InstagramIcon, FacebookIcon } from "@/components/ui/SocialIcons";
 import { SITE, NAV_LINKS, OFFICES } from "@/lib/data";
 
 const whatsappHref = `https://wa.me/${SITE.whatsapp.replace("+", "")}`;
 
-const contactLinkClass =
-  "flex items-center gap-2 text-body-sm text-text-muted transition-colors hover:text-text";
+// Every footer link shares one hover contract: 250ms ease-out to the accent.
+// `py-1` grows the 18px text line into a ~26px tap target (Lighthouse flagged the
+// bare links as too small); on an inline <Link> the padding expands the hit box
+// without reflowing the line, so the footer's spacing is unchanged.
+const linkHover =
+  "text-body-sm text-text-muted transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:text-accent";
+const linkClass = `inline-block py-1 ${linkHover}`;
+const contactLinkClass = `flex items-center gap-2 py-1 ${linkHover}`;
 const socialClass =
-  "rounded-full border border-border p-2 text-text-muted transition-colors hover:border-accent hover:text-accent";
+  "rounded-full border border-border p-2 text-text-muted transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:scale-110 hover:border-accent hover:text-accent motion-reduce:transition-none motion-reduce:hover:scale-100";
+
+// Single source for the footer social row — same size, same hover, real labels.
+// TODO(client): the LinkedIn URL is a personal-profile-style /in/ link. Ask Akarsh
+// whether a LinkedIn *company page* exists and swap to it if so.
+const SOCIALS = [
+  { label: "LinkedIn", href: SITE.linkedin, Icon: LinkedInIcon },
+  { label: "Instagram", href: SITE.instagram, Icon: InstagramIcon },
+  { label: "Facebook", href: SITE.facebook, Icon: FacebookIcon },
+] as const;
 
 export default function Footer() {
   return (
@@ -30,12 +45,18 @@ export default function Footer() {
               &ldquo;{SITE.tagline}&rdquo;
             </p>
             <div className="flex gap-3">
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className={socialClass} aria-label="JOBKREATORS on LinkedIn">
-                <LinkedInIcon size={16} />
-              </a>
-              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={socialClass} aria-label="JOBKREATORS on Instagram">
-                <InstagramIcon size={16} />
-              </a>
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={socialClass}
+                  aria-label={`JOBKREATORS on ${label}`}
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -45,18 +66,18 @@ export default function Footer() {
             <ul className="space-y-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-body-sm text-text-muted transition-colors hover:text-text">
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/submit-cv" className="text-body-sm text-text-muted transition-colors hover:text-text">
+                <Link href="/submit-cv" className={linkClass}>
                   Submit Your CV
                 </Link>
               </li>
               <li>
-                <Link href="/for-employers/submit-role" className="text-body-sm text-text-muted transition-colors hover:text-text">
+                <Link href="/for-employers/submit-role" className={linkClass}>
                   Submit a Role
                 </Link>
               </li>
@@ -103,9 +124,9 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 text-caption text-text-subtle md:flex-row">
           <p>© {new Date().getFullYear()} JOBKREATORS Recruitment and Consultancy. All rights reserved.</p>
           <div className="flex items-center gap-3">
-            <Link href="/privacy" className="transition-colors hover:text-text">Privacy</Link>
+            <Link href="/privacy" className="inline-block py-1 transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:text-accent">Privacy</Link>
             <span aria-hidden>·</span>
-            <Link href="/terms" className="transition-colors hover:text-text">Terms</Link>
+            <Link href="/terms" className="inline-block py-1 transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:text-accent">Terms</Link>
           </div>
         </div>
       </div>

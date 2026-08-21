@@ -27,7 +27,12 @@ export default function Eyebrow({
   return (
     <Tag
       className={cn(
-        "inline-flex items-center gap-2 text-eyebrow uppercase text-accent",
+        // LIGHT uses accent-700 (#195F76), not --color-accent (#1C7C99). At 11px
+        // the accent measures 4.56:1 on the flat page bg but only 4.17:1 where a
+        // section lays an accent-tinted glow underneath (the hero) — an AA fail
+        // Lighthouse catches. accent-700 clears AA on both (6.3:1 over the glow).
+        // DARK keeps the bright accent; the dark ramp's 700 would be too dim.
+        "inline-flex items-center gap-2 text-eyebrow uppercase text-accent-700 dark:text-accent",
         className,
       )}
     >

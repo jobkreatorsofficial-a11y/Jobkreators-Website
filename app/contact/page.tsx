@@ -2,7 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { SITE } from "@/lib/data";
 import { Phone, Mail, MessageCircle, MapPin, ArrowRight } from "lucide-react";
-import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { LinkedInIcon, InstagramIcon, FacebookIcon } from "@/components/ui/SocialIcons";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -81,10 +81,18 @@ export default function ContactPage() {
                 {
                   icon: InstagramIcon,
                   label: "Instagram",
-                  value: "@job_kreators",
+                  value: SITE.instagramHandle,
                   href: SITE.instagram,
                   color: "#E1306C",
                   desc: "Behind the scenes & success stories",
+                },
+                {
+                  icon: FacebookIcon,
+                  label: "Facebook",
+                  value: "JOBKREATORS",
+                  href: SITE.facebook,
+                  color: "#1877F2",
+                  desc: "Openings, updates & community",
                 },
               ].map((item) => (
                 <a
@@ -92,7 +100,7 @@ export default function ContactPage() {
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex flex-col gap-4 p-8 rounded-2xl border border-border bg-surface-2 hover:border-accent hover:-translate-y-1 transition-all duration-200"
+                  className="group flex flex-col gap-4 rounded-2xl border border-border bg-surface-2 p-8 transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-accent hover:shadow-[var(--shadow-lg)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center ${item.color === "accent" ? "bg-accent/10" : ""}`}

@@ -315,6 +315,16 @@ body {
   animation-play-state: paused;
 }
 
+/* Client trust wall — 17 cards per copy, so the loop needs proportionally longer
+   to hold the same ~50px/s reading pace as the 6-card version did at 25s. */
+.marquee-track-clients {
+  animation: marquee 70s linear infinite;
+}
+
+.marquee-track-clients:hover {
+  animation-play-state: paused;
+}
+
 /* Slower marquee for the services row (readable pace). */
 .marquee-track-slow {
   animation: marquee 38s linear infinite;
@@ -405,6 +415,7 @@ body {
   }
 
   .marquee-track,
+  .marquee-track-clients,
   .marquee-track-slow,
   .pulse-ring::before {
     animation: none;

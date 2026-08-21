@@ -8,7 +8,7 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import LogoWall from "@/components/home/LogoWall";
-import { buttonClasses, BUTTON_ICON_SIZE } from "@/components/ui/buttonClasses";
+import { buttonClasses, BUTTON_ICON_SIZE, BUTTON_ICON_MOTION } from "@/components/ui/buttonClasses";
 
 export const metadata: Metadata = {
   title: "For Employers — Hire Faster with JOBKREATORS",
@@ -53,7 +53,7 @@ export default function ForEmployersPage() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/for-employers/submit-role" className={buttonClasses("primary", "lg")}>
-                  <ArrowRight size={BUTTON_ICON_SIZE.lg} aria-hidden />
+                  <ArrowRight size={BUTTON_ICON_SIZE.lg} className={BUTTON_ICON_MOTION} aria-hidden />
                   Submit a role
                 </Link>
                 <Link href="/contact" className={buttonClasses("secondary", "lg")}>
@@ -135,7 +135,7 @@ export default function ForEmployersPage() {
                     replacement on every placement.
                   </p>
                   <Link href="/for-employers/submit-role" className={buttonClasses("primary", "lg")}>
-                    <ArrowRight size={BUTTON_ICON_SIZE.lg} aria-hidden />
+                    <ArrowRight size={BUTTON_ICON_SIZE.lg} className={BUTTON_ICON_MOTION} aria-hidden />
                     Submit a role
                   </Link>
                 </div>

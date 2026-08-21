@@ -21,18 +21,18 @@ export default function JobCard({ job }: { job: Job }) {
   return (
     <Link
       href={`/jobs/${job.slug}`}
-      className="group/card flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-[border-color,box-shadow,transform] duration-[var(--duration-base)] hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-glow-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group/card flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-accent hover:shadow-[var(--shadow-lg),var(--shadow-glow-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate text-h4 font-semibold text-text group-hover/card:text-accent">
+          <h3 className="truncate text-h4 font-semibold text-text transition-colors duration-[var(--duration-base)] group-hover/card:text-accent">
             {job.title}
           </h3>
           <p className="mt-0.5 text-body-sm text-text-muted">{job.company}</p>
         </div>
         <ArrowUpRight
           size={18}
-          className="mt-1 shrink-0 text-text-subtle transition-transform group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 group-hover/card:text-accent"
+          className="mt-1 shrink-0 text-text-subtle transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/card:-translate-y-1 group-hover/card:translate-x-1 group-hover/card:text-accent motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-0 motion-reduce:group-hover/card:translate-y-0"
           aria-hidden
         />
       </div>
@@ -59,10 +59,12 @@ export default function JobCard({ job }: { job: Job }) {
       </div>
 
       <div className="mt-auto flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-border bg-surface-2 px-3 py-1 text-caption text-text-muted">
+        {/* Department + type tags warm with the card, not on their own hover —
+            the whole card is one target. */}
+        <span className="rounded-full border border-border bg-surface-2 px-3 py-1 text-caption text-text-muted transition-colors duration-[var(--duration-base)] group-hover/card:border-border-strong group-hover/card:text-text">
           {departmentLabel(job.department)}
         </span>
-        <span className="rounded-full border border-border bg-surface-2 px-3 py-1 text-caption text-text-muted">
+        <span className="rounded-full border border-border bg-surface-2 px-3 py-1 text-caption text-text-muted transition-colors duration-[var(--duration-base)] group-hover/card:border-border-strong group-hover/card:text-text">
           {jobTypeLabel(job.type)}
         </span>
         <span className="ml-auto inline-flex items-center gap-1 text-caption text-text-subtle">

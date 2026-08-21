@@ -53,11 +53,20 @@ export default function FounderSection() {
               <p className="text-body-lg italic leading-relaxed text-text-muted">{FOUNDER.story}</p>
             </div>
 
+            {/* Bio draft — Akarsh to review and approve before considered final. */}
+            <div className="mb-8 space-y-4">
+              {FOUNDER.bio.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)} className="text-body leading-relaxed text-text-muted">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
             <ul className="mb-8 flex flex-wrap gap-3">
               {credentials.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-2 text-caption text-text-muted"
+                  className="flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-2 text-caption text-text-muted transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:border-accent hover:text-text"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                   {item}

@@ -4,7 +4,7 @@ import Section from "@/components/ui/Section";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
-import { buttonClasses, BUTTON_ICON_SIZE } from "@/components/ui/buttonClasses";
+import { buttonClasses, BUTTON_ICON_SIZE, BUTTON_ICON_MOTION } from "@/components/ui/buttonClasses";
 import { getActiveJobs } from "@/db/queries";
 
 const POINTS = [
@@ -31,7 +31,7 @@ export default async function ForJobSeekers() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/jobs" className={buttonClasses("primary", "lg")}>
-                <ArrowRight size={BUTTON_ICON_SIZE.lg} aria-hidden />
+                <ArrowRight size={BUTTON_ICON_SIZE.lg} className={BUTTON_ICON_MOTION} aria-hidden />
                 Browse open roles
               </Link>
               <Link href="/submit-cv" className={buttonClasses("secondary", "lg")}>

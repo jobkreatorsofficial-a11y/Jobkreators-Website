@@ -29,10 +29,14 @@ function ServiceCard({ service, decorative = false }: { service: Service; decora
   return (
     <div
       {...(decorative ? { "aria-hidden": true } : {})}
-      className="group/card flex h-full flex-col rounded-xl border border-border bg-surface p-8 transition-[border-color,box-shadow] duration-[var(--duration-base)] hover:border-accent hover:shadow-[var(--shadow-glow-accent)]"
+      className="group/card flex h-full flex-col rounded-xl border border-border bg-surface p-8 transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-accent hover:shadow-[var(--shadow-lg),var(--shadow-glow-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-surface-2 transition-transform duration-[var(--duration-base)] group-hover/card:scale-105">
-        <Icon size={22} className="text-accent" aria-hidden />
+      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-surface-2 transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/card:scale-110 group-hover/card:bg-accent/10 motion-reduce:transition-none motion-reduce:group-hover/card:scale-100">
+        <Icon
+          size={22}
+          className="text-accent transition-colors duration-[var(--duration-base)] group-hover/card:text-accent-2"
+          aria-hidden
+        />
       </div>
       <h3 className="mb-3 text-h3 md:text-h3-md">{service.title}</h3>
       <p className="mb-6 flex-1 text-body text-text-muted">{service.description}</p>
@@ -43,7 +47,11 @@ function ServiceCard({ service, decorative = false }: { service: Service; decora
         aria-label={`Learn more about ${service.title}`}
       >
         Learn more
-        <ArrowRight size={14} className="transition-transform group-hover/link:translate-x-1" aria-hidden />
+        <ArrowRight
+          size={14}
+          className="transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/card:translate-x-1 group-hover/link:translate-x-1 motion-reduce:transition-none"
+          aria-hidden
+        />
       </Link>
     </div>
   );
@@ -66,7 +74,11 @@ export default function ServicesGrid() {
               className="group/all inline-flex items-center gap-1.5 text-body-sm font-medium text-accent transition-colors hover:text-accent-2"
             >
               View all services
-              <ArrowRight size={16} className="transition-transform group-hover/all:translate-x-1" aria-hidden />
+              <ArrowRight
+                size={16}
+                className="transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/all:translate-x-1 motion-reduce:transition-none"
+                aria-hidden
+              />
             </Link>
           </div>
         </Reveal>

@@ -38,7 +38,7 @@ const ORG_SCHEMA = {
       founder: { "@type": "Person", name: FOUNDER.name },
       email: SITE.email,
       telephone: SITE.phone,
-      sameAs: [SITE.linkedin, SITE.instagram],
+      sameAs: [SITE.linkedin, SITE.instagram, SITE.facebook],
     },
     ...OFFICES.map((o) => ({
       "@type": "LocalBusiness",

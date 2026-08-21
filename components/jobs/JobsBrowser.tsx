@@ -130,7 +130,7 @@ export default function JobsBrowser({ jobs }: { jobs: Job[] }) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex h-11 items-center gap-1 rounded-full px-3 text-body-sm font-medium text-text-muted hover:text-accent"
+                className="inline-flex h-11 items-center gap-1 rounded-full px-3 text-body-sm font-medium text-text-muted transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:text-accent"
               >
                 <X size={14} aria-hidden /> Clear
               </button>
@@ -156,14 +156,14 @@ export default function JobsBrowser({ jobs }: { jobs: Job[] }) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex h-11 items-center rounded-full border border-border-strong bg-surface px-5 text-body-sm font-medium text-text hover:border-accent"
+                className="inline-flex h-11 items-center rounded-full border border-border-strong bg-surface px-5 text-body-sm font-medium text-text transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:border-accent hover:bg-surface-2 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 Clear filters
               </button>
             )}
             <a
               href="/submit-cv"
-              className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-body-sm font-semibold text-accent-fg hover:bg-accent-2"
+              className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-body-sm font-semibold text-accent-fg transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:bg-accent-2 hover:shadow-[var(--shadow-lg)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               Submit your CV
             </a>
@@ -181,10 +181,11 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex h-11 items-center rounded-full border px-4 text-body-sm font-medium transition-colors ${
+      aria-pressed={active}
+      className={`inline-flex h-11 items-center rounded-full border px-4 text-body-sm font-medium transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${
         active
-          ? "border-accent bg-accent/5 text-text"
-          : "border-border-strong bg-surface text-text-muted hover:border-accent hover:text-text"
+          ? "border-accent bg-accent/10 font-semibold text-accent hover:bg-accent/15"
+          : "border-border-strong bg-surface text-text-muted hover:border-accent hover:bg-surface-2 hover:text-text"
       }`}
     >
       {children}

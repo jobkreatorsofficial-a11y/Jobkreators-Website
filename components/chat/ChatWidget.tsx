@@ -120,7 +120,7 @@ export default function ChatWidget() {
         type="button"
         onClick={openWidget}
         aria-label="Open the JOBKREATORS assistant"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-fg shadow-[var(--shadow-lg)] transition-transform hover:scale-105 motion-reduce:transition-none"
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-fg shadow-[var(--shadow-lg)] transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:scale-105 motion-reduce:transition-none"
       >
         <MessageCircle size={24} aria-hidden />
         {unread && (

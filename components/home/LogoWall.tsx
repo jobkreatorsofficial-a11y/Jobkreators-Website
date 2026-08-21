@@ -6,27 +6,26 @@ import Section from "@/components/ui/Section";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
-import { INDUSTRIES } from "@/lib/data";
+import { CLIENTS as CLIENT_LIST, INDUSTRIES } from "@/lib/data";
 
 /*
-  Anchor clients. Drop an approved SVG at /public/logos/<file> and it renders
-  automatically above the name; until then, a name-only placeholder card shows.
-  See /public/logos/README.md for naming + usage rules.
+  Graceful logo fallback. The company list lives in `lib/data.ts`; here we resolve,
+  at build time (Server Component), whether an approved mark has been dropped at
+  /public/logos/<slug>.svg or <slug>.png. If it has, the card renders the logo
+  above the name; if not, the card is name-only. Nothing to change in code when a
+  logo arrives — just add the file. See /public/logos/README.md.
 */
-const CLIENTS_WALL: { name: string; file: string }[] = [
-  { name: "Scaler", file: "scaler.svg" },
-  { name: "upGrad", file: "upgrad.svg" },
-  { name: "Great Learning", file: "great-learning.svg" },
-  { name: "Emeritus", file: "emeritus.svg" },
-  { name: "UNIVO Education", file: "univo.svg" },
-  { name: "Interview Kickstart", file: "interview-kickstart.svg" },
-];
+const LOGO_EXTENSIONS = ["svg", "png"] as const;
 
-// Resolved at build (Server Component): true once the SVG is supplied.
-const CLIENTS = CLIENTS_WALL.map((c) => ({
-  ...c,
-  hasLogo: existsSync(join(process.cwd(), "public", "logos", c.file)),
-}));
+function resolveLogo(slug: string): string | null {
+  for (const ext of LOGO_EXTENSIONS) {
+    const file = `${slug}.${ext}`;
+    if (existsSync(join(process.cwd(), "public", "logos", file))) return `/logos/${file}`;
+  }
+  return null;
+}
+
+const CLIENTS = CLIENT_LIST.map((c) => ({ ...c, logo: resolveLogo(c.slug) }));
 
 type Client = (typeof CLIENTS)[number];
 
@@ -35,11 +34,18 @@ function ClientCard({ client, decorative = false }: { client: Client; decorative
   return (
     <div
       {...(decorative ? { "aria-hidden": true } : {})}
-      className="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-5"
+      className="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-5 transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-accent hover:shadow-[var(--shadow-md)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      {client.hasLogo && (
+      {client.logo && (
         <div className="relative h-10 w-full">
-          <Image src={`/logos/${client.file}`} alt={client.name} fill unoptimized className="object-contain" />
+          <Image
+            src={client.logo}
+            alt={client.name}
+            fill
+            unoptimized
+            sizes="160px"
+            className="object-contain"
+          />
         </div>
       )}
       <span className="text-center text-caption font-medium uppercase tracking-wide text-text-muted">
@@ -55,6 +61,7 @@ export default function LogoWall() {
       <Container>
         <Reveal className="mb-10 text-center">
           <Eyebrow className="justify-center">TRUSTED BY</Eyebrow>
+          {/* 242+ is the aggregate client count, not the length of the wall below. */}
           <h2 className="mt-3 font-display text-h1 md:text-h1-md">
             242+ companies placed their trust in us
           </h2>
@@ -62,16 +69,17 @@ export default function LogoWall() {
       </Container>
 
       {/* Desktop marquee — pauses on hover, fades at both edges, and is stilled for
-          reduced motion via the global media block in globals.css. */}
+          reduced motion via the global media block in globals.css. `marquee-track-clients`
+          is paced for the 17-card track so the scroll speed matches the services row. */}
       <div className="relative hidden overflow-hidden md:block marquee-mask" aria-hidden>
-        <div className="flex w-max gap-4 marquee-track">
+        <div className="flex w-max gap-4 marquee-track-clients">
           {CLIENTS.map((c) => (
-            <div key={`a-${c.name}`} className="w-48 shrink-0">
+            <div key={`a-${c.slug}`} className="w-48 shrink-0">
               <ClientCard client={c} />
             </div>
           ))}
           {CLIENTS.map((c) => (
-            <div key={`b-${c.name}`} className="w-48 shrink-0">
+            <div key={`b-${c.slug}`} className="w-48 shrink-0">
               <ClientCard client={c} decorative />
             </div>
           ))}
@@ -82,7 +90,7 @@ export default function LogoWall() {
       <Container className="md:hidden">
         <ul className="grid grid-cols-2 gap-3">
           {CLIENTS.map((c) => (
-            <li key={c.name}>
+            <li key={c.slug}>
               <ClientCard client={c} />
             </li>
           ))}
@@ -95,7 +103,7 @@ export default function LogoWall() {
           {INDUSTRIES.map((industry) => (
             <span
               key={industry}
-              className="rounded-full border border-border px-4 py-1.5 text-caption text-text-muted"
+              className="rounded-full border border-border px-4 py-1.5 text-caption text-text-muted transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:border-accent hover:text-text"
             >
               {industry}
             </span>

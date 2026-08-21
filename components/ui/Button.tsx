@@ -15,12 +15,13 @@ import {
   BUTTON_VARIANTS,
   BUTTON_SIZES,
   BUTTON_ICON_SIZE,
+  BUTTON_ICON_MOTION,
   type ButtonVariant,
   type ButtonSize,
 } from "@/components/ui/buttonClasses";
 
 // Re-exported so existing imports from "@/components/ui/Button" keep working.
-export { buttonClasses, BUTTON_ICON_SIZE } from "@/components/ui/buttonClasses";
+export { buttonClasses, BUTTON_ICON_SIZE, BUTTON_ICON_MOTION } from "@/components/ui/buttonClasses";
 
 type Variant = ButtonVariant;
 type Size = ButtonSize;
@@ -98,11 +99,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       {...props}
     >
       {loading && <Loader2 className="animate-spin" size={ICON_SIZE[size]} aria-hidden />}
-      {!loading && Icon && <Icon size={ICON_SIZE[size]} aria-hidden />}
+      {!loading && Icon && <Icon size={ICON_SIZE[size]} className={BUTTON_ICON_MOTION} aria-hidden />}
       {variant === "link" ? (
         <span className="relative">
           {children}
-          <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/link:scale-x-100" />
+          <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/link:scale-x-100" />
         </span>
       ) : (
         children

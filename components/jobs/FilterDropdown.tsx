@@ -68,10 +68,10 @@ export default function FilterDropdown({
           if (!next) setQuery("");
         }}
         aria-expanded={open}
-        className={`inline-flex h-11 items-center gap-2 rounded-full border px-4 text-body-sm font-medium transition-colors ${
+        className={`inline-flex h-11 items-center gap-2 rounded-full border px-4 text-body-sm font-medium transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${
           count > 0
-            ? "border-accent bg-accent/5 text-text"
-            : "border-border-strong bg-surface text-text-muted hover:border-accent hover:text-text"
+            ? "border-accent bg-accent/10 font-semibold text-accent hover:bg-accent/15"
+            : "border-border-strong bg-surface text-text-muted hover:border-accent hover:bg-surface-2 hover:text-text"
         }`}
       >
         {label}
@@ -80,7 +80,11 @@ export default function FilterDropdown({
             {count}
           </span>
         )}
-        <ChevronDown size={16} className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        <ChevronDown
+          size={16}
+          className={`transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          aria-hidden
+        />
       </button>
 
       {open && (
@@ -105,7 +109,10 @@ export default function FilterDropdown({
                 key={opt.value}
                 type="button"
                 onClick={() => toggle(opt.value)}
-                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-body-sm text-text transition-colors hover:bg-surface-2"
+                aria-pressed={active}
+                className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-body-sm transition-colors duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:bg-surface-2 ${
+                  active ? "font-medium text-accent" : "text-text"
+                }`}
               >
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${

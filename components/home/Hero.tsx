@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Check } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
-import { buttonClasses, BUTTON_ICON_SIZE } from "@/components/ui/buttonClasses";
+import { buttonClasses, BUTTON_ICON_SIZE, BUTTON_ICON_MOTION } from "@/components/ui/buttonClasses";
 import HeroScene from "@/components/home/HeroScene";
 import { SITE } from "@/lib/data";
 import { useMotionSafe } from "@/lib/hooks/useMotionSafe";
@@ -72,7 +72,7 @@ export default function Hero() {
 
             <motion.div {...fade(0.15)} className="flex flex-wrap gap-3">
               <Link href="/for-employers/submit-role" className={buttonClasses("primary", "lg")}>
-                <ArrowRight size={BUTTON_ICON_SIZE.lg} aria-hidden />
+                <ArrowRight size={BUTTON_ICON_SIZE.lg} className={BUTTON_ICON_MOTION} aria-hidden />
                 Submit a Role
               </Link>
               <a
@@ -96,7 +96,7 @@ export default function Hero() {
                 Submit your CV
                 <ArrowRight
                   size={14}
-                  className="transition-transform group-hover/cv:translate-x-0.5"
+                  className="transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] group-hover/cv:translate-x-0.5 motion-reduce:transition-none"
                   aria-hidden
                 />
               </Link>

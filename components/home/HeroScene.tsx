@@ -27,6 +27,25 @@ import { useMotionSafe } from "@/lib/hooks/useMotionSafe";
  *
  * All motion gates on useMotionSafe(); mouse parallax additionally requires a
  * hover-capable (non-touch) device. Mobile drops to a lighter scene.
+ *
+ * LAYOUT CONTRACT — the logo is the hero and NOTHING may cover it.
+ * The scene column is narrow (~460px inside the lg `3fr_2fr` grid), so there is
+ * no safe horizontal negative space beside the lockup. The clearance therefore
+ * lives ABOVE and BELOW it: the container is deliberately much taller than the
+ * lockup and every chip is parked in a corner inside those two bands. At lg the
+ * band is ~171px per side against a ~52px chip, and the leftover slack has to
+ * stay larger than everything that can push a chip toward the lockup:
+ *
+ *   scroll-parallax delta (chip 85px − logo 60px) .......... 25px
+ *   mouse-parallax    (max chip 22px + logo 10px) .......... 32px
+ *   idle drift        (max chip amplitude) ................. ~8px
+ *   ------------------------------------------------------------
+ *   worst-case convergence .................................. 65px
+ *
+ * Measured at rest the tightest chip↔logo gap is 72px (1280–1920px) and 31px at
+ * 640px, where the scene is frozen; driving scroll 0→900px against both cursor
+ * extremes bottoms out at 54px of remaining gap. If you retune any multiplier,
+ * drift amplitude, container height or logo width, re-measure.
  */
 
 const SPRING = { stiffness: 150, damping: 30 } as const;
@@ -37,10 +56,11 @@ const GLOW_DRIFT = {
   y: [0, 28, 40, 28, 0, -28, -40, -28, 0],
 };
 
-// Per-chip idle drifts.
-const CHIP1_DRIFT = { x: [0, 10, 0, -10, 0], y: [0, -10, 0, 10, 0] }; // diamond, 12s
-const CHIP2_DRIFT = { x: [0, 0, 0], y: [0, -8, 0] }; // up/down, 5s
-const CHIP3_DRIFT = { x: [0, 9, 0, -9, 0], y: [0, 9, 0, -9, 0] }; // diagonal, 10s
+// Per-chip idle drifts. Amplitudes are capped at 8px — see the motion budget in
+// the file header; larger values eat into the chip↔logo clearance.
+const CHIP1_DRIFT = { x: [0, 8, 0, -8, 0], y: [0, -8, 0, 8, 0] }; // diamond, 12s
+const CHIP2_DRIFT = { x: [0, 0, 0], y: [0, -7, 0] }; // up/down, 5s
+const CHIP3_DRIFT = { x: [0, 7, 0, -7, 0], y: [0, 7, 0, -7, 0] }; // diagonal, 10s
 const CHIP4_DRIFT = {
   x: [8, 5.6, 0, -5.6, -8, -5.6, 0, 5.6, 8],
   y: [0, 5.6, 8, 5.6, 0, -5.6, -8, -5.6, 0],
@@ -88,7 +108,10 @@ function Chip({
                 : undefined
             }
           >
-            <div className="rounded-xl border border-border-strong bg-surface px-3 py-2 shadow-[var(--shadow-md)] backdrop-blur-sm dark:bg-surface-2/80 dark:shadow-[var(--shadow-glow-accent)] dark:backdrop-blur-md">
+            {/* pointer-events-auto only on the card itself so the chip can take a
+                whisper of hover; the mousemove still bubbles to the scene, so
+                parallax keeps tracking. */}
+            <div className="pointer-events-auto rounded-xl border border-border-strong bg-surface px-3 py-2 shadow-[var(--shadow-md)] backdrop-blur-sm transition duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:scale-[1.03] hover:border-accent hover:shadow-[var(--shadow-lg)] motion-reduce:transition-none motion-reduce:hover:scale-100 dark:bg-surface-2/80 dark:shadow-[var(--shadow-glow-accent)] dark:backdrop-blur-md">
               <div className="flex items-center leading-none">
                 {dot && (
                   <motion.span
@@ -143,7 +166,9 @@ export default function HeroScene() {
   // Motion gates. On mobile (<md) the scene FREEZES: no glow drift, no logo float,
   // no logo scroll-parallax, no chip drift — battery + touch-scroll cleanup.
   const sceneMotion = motionSafe && !isMobile;
-  const mouseActive = motionSafe && canHover;
+  // Mouse parallax is also off below md: a narrow desktop window is hover-capable
+  // but has the tight mobile clearances, so the chips must stay put there.
+  const mouseActive = motionSafe && canHover && !isMobile;
   const scrollGlobal = sceneMotion; // glow + chips scroll
   const scrollLogo = sceneMotion; // logo scroll-parallax now disabled on mobile too
   const driftChips = sceneMotion;
@@ -153,22 +178,24 @@ export default function HeroScene() {
   const my = useMotionValue(0);
   const glowMX = useSpring(useTransform(mx, (v) => v * 8), SPRING);
   const glowMY = useSpring(useTransform(my, (v) => v * 8), SPRING);
-  const logoMX = useSpring(useTransform(mx, (v) => v * 20), SPRING);
-  const logoMY = useSpring(useTransform(my, (v) => v * 20), SPRING);
-  const c1MX = useSpring(useTransform(mx, (v) => v * 35), SPRING);
-  const c1MY = useSpring(useTransform(my, (v) => v * 35), SPRING);
-  const c2MX = useSpring(useTransform(mx, (v) => v * 42), SPRING);
-  const c2MY = useSpring(useTransform(my, (v) => v * 42), SPRING);
-  const c3MX = useSpring(useTransform(mx, (v) => v * 45), SPRING);
-  const c3MY = useSpring(useTransform(my, (v) => v * 45), SPRING);
-  const c4MX = useSpring(useTransform(mx, (v) => v * 50), SPRING);
-  const c4MY = useSpring(useTransform(my, (v) => v * 50), SPRING);
+  // Depth multipliers are capped (logo ≤10, chips ≤22) so the layers can never
+  // converge far enough to put a chip on the lockup — see the header budget.
+  const logoMX = useSpring(useTransform(mx, (v) => v * 10), SPRING);
+  const logoMY = useSpring(useTransform(my, (v) => v * 10), SPRING);
+  const c1MX = useSpring(useTransform(mx, (v) => v * 16), SPRING);
+  const c1MY = useSpring(useTransform(my, (v) => v * 16), SPRING);
+  const c2MX = useSpring(useTransform(mx, (v) => v * 18), SPRING);
+  const c2MY = useSpring(useTransform(my, (v) => v * 18), SPRING);
+  const c3MX = useSpring(useTransform(mx, (v) => v * 20), SPRING);
+  const c3MY = useSpring(useTransform(my, (v) => v * 20), SPRING);
+  const c4MX = useSpring(useTransform(mx, (v) => v * 22), SPRING);
+  const c4MY = useSpring(useTransform(my, (v) => v * 22), SPRING);
 
-  // --- Scroll parallax. ---
+  // --- Scroll parallax. Chip↔logo delta held to 25px (85 − 60). ---
   const { scrollYProgress } = useScroll({ target: sceneRef, offset: ["start start", "end start"] });
   const glowScrollY = useTransform(scrollYProgress, [0, 1], [0, 30]);
-  const logoScrollY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const chipScrollY = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const logoScrollY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const chipScrollY = useTransform(scrollYProgress, [0, 1], [0, 85]);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = sceneRef.current?.getBoundingClientRect();
@@ -182,9 +209,16 @@ export default function HeroScene() {
   };
 
   return (
+    /* Taller than the lockup on purpose: the extra height IS the chip runway.
+       At lg the scene must FIT its grid column (`3fr_2fr` — only ~358px wide at
+       exactly 1024px), otherwise a fixed 540px box overflows past the page edge
+       and the right-hand chips get clipped by the section's overflow-hidden.
+       Hence fluid-with-a-cap here, and a %-based logo width below.
+       The `min-[400px]` step matches the `isTiny` chip cutoff exactly: below
+       400px no chips render, so the runway would just be dead whitespace. */
     <div
       ref={sceneRef}
-      className="relative mx-auto h-[280px] w-[320px] sm:w-[400px] md:h-[500px] lg:w-[540px]"
+      className="relative mx-auto h-[300px] w-[320px] min-[400px]:h-[380px] sm:h-[420px] sm:w-[400px] md:h-[600px] lg:h-[640px] lg:w-full lg:max-w-[540px]"
       onMouseMove={mouseActive ? handleMove : undefined}
       onMouseLeave={mouseActive ? handleLeave : undefined}
     >
@@ -210,7 +244,7 @@ export default function HeroScene() {
             <motion.div
               animate={sceneMotion ? { y: [0, -6, 0] } : undefined}
               transition={sceneMotion ? { duration: 7, ease: "easeInOut", repeat: Infinity } : undefined}
-              className="w-[300px] sm:w-[380px] lg:w-[500px]"
+              className="w-[250px] sm:w-[290px] md:w-[340px] lg:w-[95%] lg:max-w-[440px]"
             >
               <Image
                 src="/brand/jk-lockup-light.png"
@@ -219,7 +253,7 @@ export default function HeroScene() {
                 height={1140}
                 quality={95}
                 priority
-                sizes="(max-width: 640px) 300px, (max-width: 1024px) 380px, 500px"
+                sizes="(max-width: 640px) 250px, (max-width: 768px) 290px, (max-width: 1024px) 340px, 440px"
                 className="block h-auto w-full dark:hidden"
               />
               <Image
@@ -229,7 +263,7 @@ export default function HeroScene() {
                 width={1600}
                 height={1140}
                 quality={95}
-                sizes="(max-width: 640px) 300px, (max-width: 1024px) 380px, 500px"
+                sizes="(max-width: 640px) 250px, (max-width: 768px) 290px, (max-width: 1024px) 340px, 440px"
                 className="hidden h-auto w-full dark:block"
               />
             </motion.div>
@@ -237,11 +271,14 @@ export default function HeroScene() {
         </motion.div>
       </div>
 
-      {/* LAYER 3 — floating signal chips (z-20). Chips 2 & 3 drop <md; ALL chips
-          drop below 400px so tiny screens show just the glow + logo. */}
+      {/* LAYER 3 — floating signal chips (z-20). Every chip sits in a CORNER,
+          inside the empty band above or below the lockup — never beside it and
+          never over it (the tagline "RECRUITMENT AND CONSULTANCY" in particular).
+          Chips 2 & 3 drop <md; ALL chips drop below 400px so tiny screens show
+          just the glow + logo. */}
       {!isTiny && (
         <Chip
-          style={{ top: "8%", left: "-5%" }}
+          style={{ top: "0%", left: "-8%" }}
           value="500K+"
           label="PROFILES SCANNED"
           mouseX={c1MX}
@@ -256,7 +293,7 @@ export default function HeroScene() {
       )}
       {!isMobile && (
         <Chip
-          style={{ top: "40%", right: "-8%" }}
+          style={{ top: "5%", right: "-2%" }}
           value="94%"
           label="MATCH ACCURACY"
           mouseX={c2MX}
@@ -271,7 +308,7 @@ export default function HeroScene() {
       )}
       {!isMobile && (
         <Chip
-          style={{ bottom: "15%", left: "-2%" }}
+          style={{ bottom: "5%", left: "-4%" }}
           value="72h"
           label="AVG DELIVERY"
           mouseX={c3MX}
@@ -286,7 +323,7 @@ export default function HeroScene() {
       )}
       {!isTiny && (
         <Chip
-          style={{ bottom: "5%", right: "5%" }}
+          style={{ bottom: "0%", right: "2%" }}
           value="3,247"
           label="LIVE SCANS TODAY"
           dot
