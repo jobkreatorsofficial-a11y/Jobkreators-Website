@@ -63,6 +63,16 @@
   --color-border-strong: #c9cdc0; /* emphasized borders */
   --color-ring: #5b9fbc; /* focus ring = brand cyan (pops on white) */
 
+  /* ---- Client-logo chip — WHITE IN BOTH THEMES, deliberately ------------ */
+  /* The 17 client marks arrive in mixed formats: transparent PNGs, opaque
+     white-background PNGs, and full-colour logos. Seating every one on the same
+     white chip is the only way they read as a single system instead of a ransom
+     note. This token is therefore intentionally NOT overridden in the
+     :root[data-theme="dark"] block — a white chip on the dark page is correct.
+     Anything drawn INSIDE the chip must use ink that works on white in both
+     themes (--color-brand-navy), never --color-text. */
+  --color-logo-chip: #ffffff;
+
   /* ---- Text — LIGHT ----------------------------------------------------- */
   --color-text: #152a37; /* primary — brand navy */
   --color-text-muted: #4a5868; /* secondary — mid navy */

@@ -12,18 +12,23 @@ export default function FounderSection() {
   return (
     <Section surface="subtle">
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Photo */}
-          <Reveal className="relative mx-auto w-full max-w-sm lg:max-w-md">
+        {/* items-start, not items-center: the text column is far taller than the
+            photo, so centering used to drop the photo ~315px below the heading and
+            strand dead space above AND below it. Top-aligned, the two columns read
+            as one editorial spread. */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Photo — sticky at lg so it tracks the bio instead of leaving a void
+              under itself once the text runs past it. */}
+          <Reveal className="relative mx-auto w-full max-w-sm lg:sticky lg:top-24 lg:max-w-none">
             {/* Accent glow halo behind the frame — softer on light. */}
             <div
               aria-hidden
               className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-accent/10 blur-3xl dark:bg-accent/15"
             />
-            <div
-              className="relative overflow-hidden rounded-2xl border border-border-strong bg-surface-2"
-              style={{ height: "clamp(380px, 55vw, 560px)" }}
-            >
+            {/* Height is unchanged below lg (same clamp, now expressed as a class so
+                lg can override it); at lg the frame fills the column at 4:5 instead
+                of being capped at 448x560 inside a 576px column. */}
+            <div className="relative h-[clamp(380px,55vw,560px)] overflow-hidden rounded-2xl border border-border-strong bg-surface-2 lg:aspect-[4/5] lg:h-auto">
               <Image
                 src={FOUNDER.photo}
                 alt={`${FOUNDER.name}, ${FOUNDER.title} of JOBKREATORS`}
@@ -44,17 +49,22 @@ export default function FounderSection() {
           {/* Content */}
           <Reveal delay={0.1}>
             <Eyebrow>THE FOUNDER</Eyebrow>
-            <h2 className="mt-3 mb-6 font-display text-display md:text-display-md">
+            {/* h1-tier, not display-tier: this is a long column-constrained
+                editorial heading, not a hero line. At display-md it ran 56px / 240px
+                tall in a 576px column and pushed the whole story down the page. */}
+            <h2 className="mt-3 mb-5 font-display text-h1 md:text-h1-md">
               Built from a belief that <span className="text-accent">every job seeker</span> deserves their dream role.
             </h2>
 
-            <div className="relative mb-8 border-l-2 border-accent pl-6">
-              <Quote size={20} className="mb-3 text-accent" aria-hidden />
+            {/* Pull-quote sits tight under the heading, and the bio flows directly
+                out of it at normal paragraph rhythm (20px) rather than a 32px jump. */}
+            <div className="relative mb-5 border-l-2 border-accent pl-5">
+              <Quote size={20} className="mb-2 text-accent" aria-hidden />
               <p className="text-body-lg italic leading-relaxed text-text-muted">{FOUNDER.story}</p>
             </div>
 
             {/* Bio draft — Akarsh to review and approve before considered final. */}
-            <div className="mb-8 space-y-4">
+            <div className="mb-6 space-y-4">
               {FOUNDER.bio.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)} className="text-body leading-relaxed text-text-muted">
                   {paragraph}
@@ -62,7 +72,7 @@ export default function FounderSection() {
               ))}
             </div>
 
-            <ul className="mb-8 flex flex-wrap gap-3">
+            <ul className="mb-6 flex flex-wrap gap-3">
               {credentials.map((item) => (
                 <li
                   key={item}

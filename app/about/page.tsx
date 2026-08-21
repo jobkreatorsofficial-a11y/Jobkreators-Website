@@ -16,7 +16,7 @@ export default function AboutPage() {
       <Navbar />
       <main className="pt-16">
         {/* Hero */}
-        <section className="py-16 md:py-28 bg-bg relative overflow-hidden">
+        <section className="py-16 md:py-24 bg-bg relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl" />
           <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-10">
             <p className="text-sm font-medium text-accent tracking-widest uppercase mb-4">Our Story</p>

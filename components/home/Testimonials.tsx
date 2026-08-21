@@ -12,7 +12,7 @@ export default function Testimonials() {
   return (
     <Section>
       <Container>
-        <Reveal className="mb-12 text-center md:mb-16">
+        <Reveal className="mb-12 text-center">
           <Eyebrow className="justify-center">TESTIMONIALS</Eyebrow>
           <h2 className="mt-3 font-display text-display md:text-display-md">
             What clients and candidates say

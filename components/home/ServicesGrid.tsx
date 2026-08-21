@@ -63,7 +63,7 @@ export default function ServicesGrid() {
   return (
     <Section>
       <Container>
-        <Reveal className="mb-12 md:mb-16">
+        <Reveal className="mb-12">
           <Eyebrow>WHAT WE DO</Eyebrow>
           <div className="mt-3 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <h2 className="max-w-xl font-display text-display md:text-display-md">

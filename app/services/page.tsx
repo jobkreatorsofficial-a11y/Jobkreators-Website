@@ -16,7 +16,7 @@ export default function ServicesPage() {
     <>
       <Navbar />
       <main className="pt-16">
-        <section className="py-16 md:py-28 bg-bg">
+        <section className="py-16 md:py-24 bg-bg">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="text-center mb-20">
               <p className="text-sm font-medium text-accent tracking-widest uppercase mb-3">What we do</p>

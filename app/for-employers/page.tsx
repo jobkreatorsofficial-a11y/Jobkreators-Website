@@ -87,7 +87,7 @@ export default function ForEmployersPage() {
         {/* How it works */}
         <Section>
           <Container>
-            <Reveal className="mb-14 text-center md:mb-16">
+            <Reveal className="mb-14 text-center">
               <Eyebrow className="justify-center">HOW IT WORKS</Eyebrow>
               <h2 className="mt-3 font-display text-display md:text-display-md">
                 From JD to hire, <span className="text-accent">in three steps.</span>

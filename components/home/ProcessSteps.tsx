@@ -36,7 +36,7 @@ export default function ProcessSteps() {
   return (
     <Section>
       <Container>
-        <Reveal className="mb-14 text-center md:mb-20">
+        <Reveal className="mb-14 text-center">
           <Eyebrow className="justify-center">HOW IT WORKS</Eyebrow>
           <h2 className="mt-3 font-display text-display md:text-display-md">
             From requirement to hire. <span className="text-accent">In 4 steps.</span>

@@ -188,33 +188,30 @@ export const TESTIMONIALS = [
 
 /**
  * Anchor clients shown in the homepage trust marquee (`components/home/LogoWall`).
- * `slug` is the logo filename stem: drop `public/logos/<slug>.svg` (or `.png`) and
- * the mark renders automatically above the name — until then the card is
- * name-only. See `public/logos/README.md` for the naming + permission rules.
  *
- * TODO(client): confirm the exact legal name for the `boston` entry — "Boston"
- * alone is ambiguous. There is a LIVE role in the jobs DB for "Boston Institute
- * of Analytics (BIA)", which is almost certainly the intended company; Akarsh to
- * confirm, then change `name` here to the full legal name before this ships as a
- * public trust claim.
+ * `slug` is the logo filename stem — it MUST match a file in `public/logos/`
+ * exactly (`<slug>.png`, or `<slug>.svg` which is checked first). All 17 marks
+ * are supplied as of 2026-08-21; `LogoWall` still keeps a name-only fallback so a
+ * missing/renamed file degrades to a styled text chip instead of a broken image.
+ * See `public/logos/README.md` for the naming + usage-permission rules.
  */
 export const CLIENTS = [
   { name: "Scaler", slug: "scaler" },
   { name: "upGrad", slug: "upgrad" },
   { name: "Great Learning", slug: "great-learning" },
   { name: "Emeritus", slug: "emeritus" },
-  { name: "UNIVO Education", slug: "univo" },
+  { name: "UNIVO Education", slug: "univo-education" },
   { name: "Interview Kickstart", slug: "interview-kickstart" },
-  { name: "Hero Education", slug: "hero-education" },
+  { name: "Hero Vired", slug: "hero-vired" },
   { name: "UNext Learning", slug: "unext-learning" },
-  { name: "Freed Care", slug: "freed-care" },
   { name: "K21 Academy", slug: "k21-academy" },
-  { name: "Bhanzu", slug: "bhanzu" },
   { name: "Zell Education", slug: "zell-education" },
   { name: "Nulearn", slug: "nulearn" },
   { name: "Suraasa", slug: "suraasa" },
-  { name: "Boston", slug: "boston" },
+  { name: "Boston Institute of Analytics", slug: "boston-institute-of-analytics" },
   { name: "Yangpoo Education", slug: "yangpoo-education" },
+  { name: "BrightChamps", slug: "brightchamps" },
+  { name: "Freed Care", slug: "freed-care" },
   { name: "Equentis", slug: "equentis" },
 ] as const;
 
