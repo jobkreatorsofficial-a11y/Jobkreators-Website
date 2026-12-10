@@ -6,7 +6,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import { buttonClasses, BUTTON_ICON_SIZE, BUTTON_ICON_MOTION } from "@/components/ui/buttonClasses";
 
-const TRUST = ["100% free for candidates", "Browse 500+ open roles", "Expert career guidance"];
+const TRUST = ["100% free for candidates", "Browse open roles", "Expert career guidance"];
 
 export default function CandidateCTA() {
   return (
