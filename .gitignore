@@ -46,3 +46,6 @@ next-env.d.ts
 .env.production
 .env.development
 .env*.local
+
+# Allow the committed template (everything else named .env* stays ignored)
+!.env.example
