@@ -73,7 +73,7 @@ export default function Footer() {
               ))}
               <li>
                 <Link href="/submit-cv" className={linkClass}>
-                  Submit Your CV
+                  Submit your CV
                 </Link>
               </li>
               <li>

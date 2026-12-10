@@ -144,7 +144,7 @@ export default function ContactPage() {
                 <h2 className="text-2xl font-bold font-display text-text mb-3">Looking for a job?</h2>
                 <p className="text-text-muted mb-6">Submit your CV — 100% free, no hidden fees.</p>
                 <Link href="/submit-cv" className="inline-flex items-center gap-2 bg-text text-bg font-bold px-6 py-3 rounded-full hover:opacity-90 transition-all">
-                  Submit Your CV <ArrowRight size={16} />
+                  Submit your CV <ArrowRight size={16} />
                 </Link>
               </div>
             </div>

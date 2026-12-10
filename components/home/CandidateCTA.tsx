@@ -42,10 +42,10 @@ export default function CandidateCTA() {
               <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                 <Link href="/submit-cv" className={buttonClasses("primary", "lg")}>
                   <ArrowRight size={BUTTON_ICON_SIZE.lg} className={BUTTON_ICON_MOTION} aria-hidden />
-                  Submit Your CV
+                  Submit your CV
                 </Link>
                 <Link href="/jobs" className={buttonClasses("secondary", "lg")}>
-                  Browse Jobs
+                  Browse open roles
                 </Link>
               </div>
             </div>
