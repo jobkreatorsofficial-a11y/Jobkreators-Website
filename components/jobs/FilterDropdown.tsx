@@ -95,7 +95,7 @@ export default function FilterDropdown({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${label.toLowerCase()}…`}
-              className="mb-1.5 h-9 w-full shrink-0 rounded-lg border border-border bg-surface px-3 text-body-sm text-text placeholder:text-text-subtle focus:border-accent focus:outline-none"
+              className="mb-1.5 h-9 w-full shrink-0 rounded-lg border border-border bg-surface px-3 text-body-sm text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           )}
           <div className="overflow-auto">
