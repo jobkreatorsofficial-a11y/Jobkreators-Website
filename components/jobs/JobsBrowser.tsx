@@ -98,13 +98,13 @@ export default function JobsBrowser({ jobs }: { jobs: Job[] }) {
                 value={filters.q}
                 onChange={(e) => set("q", e.target.value)}
                 placeholder="Search role or company…"
-                className="h-11 w-full rounded-full border border-border-strong bg-surface pl-11 pr-4 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm"
+                className="h-11 w-full rounded-full border border-border-strong bg-surface pl-11 pr-4 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm"
               />
             </label>
             <select
               value={filters.sort}
               onChange={(e) => set("sort", e.target.value as SortKey)}
-              className="h-11 rounded-full border border-border-strong bg-surface px-4 text-base text-text focus:border-accent focus:outline-none md:text-body-sm"
+              className="h-11 rounded-full border border-border-strong bg-surface px-4 text-base text-text focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm"
               aria-label="Sort jobs"
             >
               <option value="newest">Newest first</option>

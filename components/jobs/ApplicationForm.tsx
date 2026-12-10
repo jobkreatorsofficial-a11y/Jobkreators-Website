@@ -35,7 +35,7 @@ const STEP_FIELDS: (keyof ApplicationFormInput)[][] = [
 ];
 
 const inputCls =
-  "h-11 w-full rounded-xl border border-border bg-surface px-4 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm";
+  "h-11 w-full rounded-xl border border-border bg-surface px-4 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm";
 
 /**
  * ApplicationForm — 4-step stepper (Personal → Experience → CV & Cover → Review).
@@ -360,7 +360,7 @@ export default function ApplicationForm({
             <Field label="Cover message" error={errors.coverMessage?.message}>
               <textarea
                 rows={5}
-                className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm"
+                className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm"
                 placeholder="Anything you'd like us to know? (optional)"
                 {...register("coverMessage")}
               />

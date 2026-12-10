@@ -25,7 +25,7 @@ const STEP_FIELDS: (keyof EmployerFormInput)[][] = [
 ];
 
 const inputCls =
-  "h-11 w-full rounded-xl border border-border bg-surface px-4 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm";
+  "h-11 w-full rounded-xl border border-border bg-surface px-4 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm";
 
 /**
  * EmployerInquiryForm — 4-step intake (Company → Role → JD & notes → Review) that
@@ -320,7 +320,7 @@ export default function EmployerInquiryForm() {
               {jdMode === "paste" ? (
                 <textarea
                   rows={7}
-                  className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm"
+                  className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm"
                   placeholder="Paste the full job description here…"
                   {...register("jdText")}
                 />
@@ -381,7 +381,7 @@ export default function EmployerInquiryForm() {
             <Field label="Additional notes" error={errors.additionalNotes?.message}>
               <textarea
                 rows={3}
-                className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm"
+                className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-body-sm"
                 placeholder="Anything else we should know?"
                 {...register("additionalNotes")}
               />
