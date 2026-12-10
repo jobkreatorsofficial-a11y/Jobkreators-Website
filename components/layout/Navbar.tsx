@@ -105,7 +105,7 @@ export default function Navbar() {
               <Logo variant="mark" size={30} priority />
             </span>
             <span className="hidden md:inline-flex">
-              <Logo variant="lockup" size={32} priority />
+              <Logo variant="lockup" size={44} priority />
             </span>
           </Link>
 
