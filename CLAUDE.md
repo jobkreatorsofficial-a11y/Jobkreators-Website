@@ -77,11 +77,10 @@ node scripts/generate-brand-assets.mjs   # regenerate brand PNGs from the JPEG
   logo is wrapped in a white card — see brand rules; fix in Phase 2.)
 - **No hardcoded hex once tokens exist.** Phase 2 introduces `--brand-*` tokens;
   after that, reference tokens, not literals like `#0066FF` / `#152A37`.
-- **No `console.log` in commits.** (Currently present in `app/submit-cv/page.tsx`
-  and `app/submit-role/page.tsx` — remove during Phase 2.)
-- **Do not touch auth, proxy, business logic, or `/api` routes.** None exist in
-  this repo today (no `src/proxy.ts`, no Clerk, no `app/api/`) — if they appear,
-  they are off-limits for the UI/UX overhaul.
+- **No `console.log` in commits.**
+- **Do not touch auth, proxy, business logic, or `/api` routes.** These now exist
+  in this repo (`proxy.ts`, Clerk-based admin auth, `app/api/`) and are off-limits
+  for the UI/UX overhaul.
 - **Every animation respects `prefers-reduced-motion`.** Gate framer-motion with
   `useReducedMotion()` and CSS animations with an
   `@media (prefers-reduced-motion: reduce)` block. (Not currently honored anywhere.)
