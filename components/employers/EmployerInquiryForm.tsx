@@ -304,6 +304,7 @@ export default function EmployerInquiryForm() {
                   <button
                     key={m}
                     type="button"
+                    aria-pressed={jdMode === m}
                     onClick={() => {
                       setJdMode(m);
                       setJdError(null);
@@ -319,6 +320,7 @@ export default function EmployerInquiryForm() {
 
               {jdMode === "paste" ? (
                 <textarea
+                  aria-label="Job description"
                   rows={7}
                   className="w-full resize-none rounded-xl border border-border bg-surface px-4 py-3 text-base text-text placeholder:text-text-subtle focus:border-accent focus:outline-none md:text-body-sm"
                   placeholder="Paste the full job description here…"
